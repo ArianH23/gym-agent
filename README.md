@@ -65,3 +65,24 @@ Model artifacts (`models/*.pkl`) are committed directly. To regenerate them from
 ```bash
 python -m models.train_model
 ```
+
+## Run the API
+
+The calorie model is also served as a FastAPI app (`main.py`). Build and run it with Docker:
+
+```bash
+docker build -t calorie-api .
+docker run --rm -p 8000:8000 calorie-api
+```
+
+Check that it is up, then ask for a prediction:
+
+```bash
+curl http://127.0.0.1:8000/health
+
+curl -X POST http://127.0.0.1:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"Age": 30, "Gender": "Male", "Weight_kg": 75, "Height_m": 1.78, "Session_Duration_hours": 1.0, "Workout_Type": "Strength", "Experience_Level": 2, "Workout_Frequency_days_per_week": 4}'
+```
+
+The response looks like `{"predicted_calories": 1077.55}`. Interactive docs are at `http://127.0.0.1:8000/docs`. On Windows PowerShell, use `curl.exe` instead of `curl`, which is an alias for something else there.
