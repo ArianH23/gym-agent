@@ -16,6 +16,11 @@ def test_predict_calories_context_includes_formatted_prediction_and_inputs():
     assert "'Age': 30" in context
 
 
+def test_predict_calories_context_handles_missing_prediction():
+    context = build_context("predict_calories", predicted_calories=None)
+    assert context == "Calorie prediction result: No prediction was produced."
+
+
 def test_retrieve_context_joins_retrieved_documents():
     context = build_context(
         "retrieve_context",

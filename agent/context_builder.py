@@ -13,6 +13,8 @@ def build_context(next_tool, dataset_results=None, predicted_calories=None,
     if next_tool == "query_dataset":
         return f"Dataset query result: {dataset_results}"
     if next_tool == "predict_calories":
+        if predicted_calories is None:
+            return "Calorie prediction result: No prediction was produced."
         return (
             f"Calorie prediction result: {predicted_calories:.2f} calories. "
             f"Based on inputs: {prediction_inputs}"
